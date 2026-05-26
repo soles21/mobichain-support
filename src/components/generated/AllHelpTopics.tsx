@@ -93,12 +93,12 @@ const HELP_TOPICS: HelpTopic[] = [{
 }];
 export const AllHelpTopics = () => {
   return <section className="max-w-7xl mx-auto px-4 md:px-10 lg:px-20 pt-3 pb-3">
-      <div className="bg-white border border-neutral-300 rounded-[24px] px-4 pt-7 pb-5 font-[Poppins,sans-serif]">
-        <h3 id="all-topics-header" className="text-black text-[24px] leading-[36px] tracking-[2.8px] font-bold not-italic p-0 mb-[18px] mt-0">
+      <div className="bg-[#212121] border border-[#333] rounded-[24px] px-4 pt-7 pb-5 font-[Poppins,sans-serif]">
+        <h3 id="all-topics-header" className="text-white text-[24px] leading-[36px] tracking-[2.8px] font-bold not-italic p-0 mb-[18px] mt-0">
           <span>All Help Topics</span>
         </h3>
 
-        <p id="all-topics-body" className="text-base leading-[22.4px] font-normal not-italic tracking-normal text-neutral-800 p-0 mb-5 mt-0">
+        <p id="all-topics-body" className="text-base leading-[22.4px] font-normal not-italic tracking-normal text-[#dadada] p-0 mb-5 mt-0">
           <span>
             Get the answers you need fast by choosing a topic from our list of most frequently asked
             questions.
@@ -107,7 +107,7 @@ export const AllHelpTopics = () => {
 
         <ul className="columns-2 gap-4 p-0 m-0 list-none">
           {HELP_TOPICS.map(topic => <li key={topic.id} className="list-none p-0 m-0">
-              <a href="#" id={`${topic.id}-help-topic`} aria-label={`Access all frequently asked questions related to ${topic.label}.`} className="text-left break-words text-black inline-block text-base font-normal leading-6 align-middle cursor-pointer relative italic tracking-[2px] border border-transparent rounded-[24px] py-4 px-0 m-0 no-underline">
+              <a href="#" id={`${topic.id}-help-topic`} aria-label={`Access all frequently asked questions related to ${topic.label}.`} className="text-left break-words text-[#216fff] inline-block text-base font-normal leading-6 align-middle cursor-pointer relative italic tracking-[2px] border border-transparent rounded-[24px] py-4 px-0 m-0 no-underline">
                 <span>{topic.label}</span>
               </a>
             </li>)}

@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { ChevronDown } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 interface FaqItem {
   id: string;
@@ -44,6 +45,7 @@ const FAQ_ITEMS: FaqItem[] = [{
   answer: 'In most cases, your Google Pay information is automatically updated when you receive a replacement card. However, if your new card does not work with Google Pay, you may need to remove the old card and add the new one manually.'
 }];
 export const FaqAccordion = () => {
+  const reduceMotion = useReducedMotion();
   const [openIds, setOpenIds] = React.useState<Set<string>>(new Set());
   const allExpanded = openIds.size === FAQ_ITEMS.length;
   const toggleItem = (id: string) => {
@@ -65,32 +67,44 @@ export const FaqAccordion = () => {
     }
   };
   return <section className="max-w-7xl mx-auto px-4 md:px-10 lg:px-20 pt-6 pb-3">
-      <div className="bg-white border border-neutral-300 rounded-[24px] px-4 pt-7 pb-5 font-[Poppins,sans-serif]">
+      <div className="bg-[#212121] border border-[#333] rounded-[24px] px-4 pt-7 pb-5 font-[Poppins,sans-serif]">
         {/* Header Row */}
         <div className="flex justify-between items-center mb-[22px]">
-          <h3 className="text-black text-[24px] leading-[36px] tracking-[2.8px] font-bold m-0 p-0">
+          <h3 className="text-white text-[24px] leading-[36px] tracking-[2.8px] font-bold m-0 p-0">
             <span>Frequently Asked Questions</span>
           </h3>
-          <button onClick={handleExpandAll} aria-expanded={allExpanded} aria-label={allExpanded ? 'Collapse all answers on the page.' : 'Expand all results on the page to display answers.'} className="text-base leading-6 font-normal text-black underline italic tracking-[2px] border border-transparent rounded-[24px] p-0 m-0 bg-transparent cursor-pointer">
+          <button onClick={handleExpandAll} aria-expanded={allExpanded} aria-label={allExpanded ? 'Collapse all answers on the page.' : 'Expand all results on the page to display answers.'} className="text-base leading-6 font-normal text-[#216fff] underline italic tracking-[2px] border border-transparent rounded-[24px] p-0 m-0 bg-transparent cursor-pointer">
             <span>{allExpanded ? 'Collapse All Answers' : 'Expand All Answers'}</span>
           </button>
         </div>
 
         {/* Panel Container */}
         <div className="flex flex-col gap-5">
-          {FAQ_ITEMS.map(item => {
+          {FAQ_ITEMS.map((item, index) => {
           const isOpen = openIds.has(item.id);
-          return <div key={item.id} aria-atomic="true" aria-live="off" className="bg-neutral-100 border border-neutral-300 rounded-[24px] overflow-hidden">
-                <button onClick={() => toggleItem(item.id)} aria-expanded={isOpen} aria-label={item.question} className={cn('w-full flex justify-between items-center text-base leading-6 font-normal text-black text-left tracking-[2px] border border-transparent p-5 m-0 bg-transparent cursor-pointer', isOpen ? 'rounded-t-[24px]' : 'rounded-[24px]')}>
+          const ItemWrapper = reduceMotion ? 'div' : motion.div;
+          return <ItemWrapper
+              key={item.id}
+              aria-atomic="true"
+              aria-live="off"
+              className="bg-[#1a1a1a] border border-[#333] rounded-[24px] overflow-hidden"
+              {...(!reduceMotion && {
+                initial: { opacity: 0, y: 24 },
+                whileInView: { opacity: 1, y: 0 },
+                viewport: { once: true, amount: 0.2 },
+                transition: { duration: 0.5, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] },
+              })}
+            >
+                <button onClick={() => toggleItem(item.id)} aria-expanded={isOpen} aria-label={item.question} className={cn('w-full flex justify-between items-center text-base leading-6 font-normal text-[#dadada] text-left tracking-[2px] border border-transparent p-5 m-0 bg-transparent cursor-pointer', isOpen ? 'rounded-t-[24px]' : 'rounded-[24px]')}>
                   <strong className="text-start font-bold text-base mr-4 p-0">
                     {item.question}
                   </strong>
-                  <ChevronDown size={20} aria-hidden="true" className={cn('shrink-0 text-black transition-transform duration-[250ms] ease-in-out', isOpen ? 'rotate-180' : 'rotate-0')} />
+                  <ChevronDown size={20} aria-hidden="true" className={cn('shrink-0 text-[#dadada] transition-transform duration-[250ms] ease-in-out', isOpen ? 'rotate-180' : 'rotate-0')} />
                 </button>
-                {isOpen && <div className="px-5 pb-5 text-base leading-6 font-normal text-black tracking-[2px]">
+                {isOpen && <div className="px-5 pb-5 text-base leading-6 font-normal text-[#dadada] tracking-[2px]">
                     <p className="m-0 p-0">{item.answer}</p>
                   </div>}
-              </div>;
+              </ItemWrapper>;
         })}
         </div>
       </div>
